@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">   
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SmartEDU - Edukasi Pinjaman Online</title>  
+    <meta name="keywords" content="">
+    <meta name="description" content="">
+    <meta name="author" content="">
+    <link rel="shortcut icon" href="images/favicon.ico" type="image/x-icon" />
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/versions.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/custom.css">
+    <script src="js/modernizer.js"></script>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+</head>
+<body class="host_version"> 
+	<div id="preloader">
+		<div class="loader-container">
+			<div class="progress-br float shadow">
+				<div class="progress__item"></div>
+			</div>
+		</div>
+	</div>
+	<header class="top-navbar">
+		<nav class="navbar navbar-expand-lg navbar-light bg-light">
+			<div class="container-fluid">
+				<a class="navbar-brand" href="index.html">
+					<img src="images/logo.png" alt="" />
+				</a>
+				<button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbars-host" aria-controls="navbars-rs-food" aria-expanded="false" aria-label="Toggle navigation">
+					<span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+				</button>
+				<div class="collapse navbar-collapse" id="navbars-host">
+					<ul class="navbar-nav ml-auto">
+						<li class="nav-item active"><a class="nav-link" href="index.html">Home</a></li>
+						<li class="nav-item"><a class="nav-link" href="about.html">Tentang Kami</a></li>
+						<li class="nav-item"><a class="nav-link" href="edukasi.html">Game Edukasi</a></li>
+						<li class="nav-item"><a class="nav-link" href="keuangan.html">Simulasi Keuangan</a></li>
+						<li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+					</ul>
+					<ul class="nav navbar-nav navbar-right">
+                        <li><a class="hover-btn-new log orange" href="penampilpdf.html"><span>Baca Buku</span></a></li>
+                    </ul>
+				</div>
+			</div>
+		</nav>
+	</header>
+<body class="text-slate-800">
+
+    <div class="flex flex-col md:flex-row min-h-screen">
+        <!-- Sidebar for Inputs -->
+        <aside class="w-full md:w-1/3 lg:w-1/4 bg-white p-6 border-r border-slate-200">
+            <h2 class="text-xl font-bold text-slate-900 flex items-center mb-6">
+                <i data-lucide="settings-2" class="mr-2 text-sky-500"></i>
+                Parameter Simulasi
+            </h2>
+
+            <div class="space-y-6">
+                <!-- Dana Awal & Rutin -->
+                <div>
+                    <h3 class="font-semibold text-slate-600 mb-2">Dana Awal & Rutin</h3>
+                    <div class="space-y-4">
+                        <div>
+                            <label for="uang_awal" class="text-sm font-medium text-slate-700">Modal Awal (Rp)</label>
+                            <input type="number" id="uang_awal" value="5000000" step="500000" class="w-full mt-1 p-2 border border-slate-300 rounded-md shadow-sm focus:ring-sky-500 focus:border-sky-500">
+                        </div>
+                        <div>
+                            <label for="uang_tambahan_bulanan" class="text-sm font-medium text-slate-700">Dana Tambahan per Bulan (Rp)</label>
+                            <input type="number" id="uang_tambahan_bulanan" value="500000" step="100000" class="w-full mt-1 p-2 border border-slate-300 rounded-md shadow-sm focus:ring-sky-500 focus:border-sky-500">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kondisi Umum -->
+                <div>
+                    <h3 class="font-semibold text-slate-600 mb-2">Kondisi Umum</h3>
+                    <div class="space-y-4">
+                        <div>
+                            <label for="tahun" class="text-sm font-medium text-slate-700">Durasi Proyeksi (<span id="tahun-val">10</span> tahun)</label>
+                            <input type="range" id="tahun" min="1" max="30" value="10" class="w-full mt-1">
+                        </div>
+                        <div>
+                            <label for="inflasi_rate" class="text-sm font-medium text-slate-700">Inflasi (<span id="inflasi-val">4.0</span>%)</label>
+                            <input type="range" id="inflasi_rate" min="0" max="10" value="4" step="0.1" class="w-full mt-1">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Opsi Investasi -->
+                <div>
+                    <h3 class="font-semibold text-slate-600 mb-2">Asumsi Opsi Investasi</h3>
+                    <div class="space-y-4 p-4 bg-slate-50 rounded-lg border border-slate-200">
+                        <p class="text-sm font-bold text-sky-700">🏦 Tabungan Bank</p>
+                        <div>
+                            <label for="bunga_tabungan_rate" class="text-xs font-medium text-slate-600">Bunga per Tahun (<span id="bunga-tabungan-val">1.5</span>%)</label>
+                            <input type="range" id="bunga_tabungan_rate" min="0" max="5" value="1.5" step="0.1" class="w-full mt-1">
+                        </div>
+                        <hr>
+                        <p class="text-sm font-bold text-green-700">📈 Investasi Saham/RD</p>
+                        <div>
+                            <label for="exp_return_saham_rate" class="text-xs font-medium text-slate-600">Ekspektasi Return (<span id="return-saham-val">12.0</span>%)</label>
+                            <input type="range" id="exp_return_saham_rate" min="0" max="25" value="12" step="0.5" class="w-full mt-1">
+                        </div>
+                         <div>
+                            <label for="vol_saham" class="text-xs font-medium text-slate-600">Volatilitas/Risiko (<span id="vol-saham-val">18.0</span>%)</label>
+                            <input type="range" id="vol_saham" min="0" max="40" value="18" step="0.5" class="w-full mt-1">
+                        </div>
+                        <hr>
+                         <p class="text-sm font-bold text-amber-700">🪙 Investasi Emas</p>
+                         <div>
+                            <label for="exp_return_emas_rate" class="text-xs font-medium text-slate-600">Ekspektasi Return (<span id="return-emas-val">9.5</span>%)</label>
+                            <input type="range" id="exp_return_emas_rate" min="0" max="15" value="9.5" step="0.5" class="w-full mt-1">
+                        </div>
+                         <div>
+                            <label for="vol_emas" class="text-xs font-medium text-slate-600">Volatilitas/Risiko (<span id="vol-emas-val">8.0</span>%)</label>
+                            <input type="range" id="vol_emas" min="0" max="20" value="8" step="0.5" class="w-full mt-1">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center text-xs text-slate-400 pt-4">
+                    © 2025 Simulasi Keuangan Siswa OPSI 2025
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="w-full md:w-2/3 lg:w-3/4 p-8">
+            <header>
+                <h1 class="text-3xl font-bold text-slate-900">Dasbor Proyeksi & Target Keuangan</h1>
+                <p class="mt-2 text-slate-600">Lihat proyeksi pertumbuhan aset Anda dan hitung waktu untuk mencapai target finansial.</p>
+            </header>
+
+            <!-- Metrics -->
+            <section id="metrics" class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                 <!-- Metrics will be inserted here by JS -->
+            </section>
+            
+            <!-- REMOVED: The section for the bar chart is gone. The line chart now takes full width. -->
+            <section class="mt-8">
+                <div class="bg-white p-6 rounded-xl shadow-md">
+                    <h3 class="font-semibold text-lg mb-4">Perjalanan Nilai Investasi (Riil)</h3>
+                    <div class="relative h-96">
+                        <canvas id="lineChart"></canvas>
+                    </div>
+                </div>
+            </section>
+            
+             <!-- Time to Goal Calculator -->
+            <section id="goal-calculator" class="mt-8 bg-white p-8 rounded-xl shadow-md">
+                <h2 class="text-2xl font-bold text-slate-900 flex items-center">
+                    <i data-lucide="calculator" class="mr-3 text-sky-500"></i>
+                    Kalkulator Waktu Mencapai Target
+                </h2>
+                <p class="text-slate-600 mt-2 mb-6">Masukkan jumlah target yang Anda inginkan (misal: harga laptop, DP rumah) untuk mengetahui estimasi waktu pencapaiannya.</p>
+                
+                <div class="flex flex-col sm:flex-row items-center gap-4">
+                    <div class="w-full sm:w-2/3">
+                        <label for="target_harga" class="text-sm font-medium text-slate-700">Jumlah Target (Rp)</label>
+                        <input type="number" id="target_harga" value="20000000" step="1000000" class="w-full mt-1 p-3 border border-slate-300 rounded-md shadow-sm focus:ring-sky-500 focus:border-sky-500 text-lg">
+                    </div>
+                    <button id="calculate-goal-btn" class="w-full sm:w-1/3 mt-3 sm:mt-6 bg-sky-500 text-white font-bold py-3 px-6 rounded-md hover:bg-sky-600 transition-colors flex items-center justify-center">
+                        <i data-lucide="play" class="mr-2 h-5 w-5"></i> Hitung
+                    </button>
+                </div>
+
+                <div id="goal-results" class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6 hidden">
+                    <!-- Goal results will be injected here -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        // --- DOM ELEMENT REFERENCES ---
+        // REMOVED: barChartInstance is no longer needed
+        let lineChartInstance;
+        const inputs = {
+            uangAwal: document.getElementById('uang_awal'),
+            uangTambahan: document.getElementById('uang_tambahan_bulanan'),
+            tahun: document.getElementById('tahun'),
+            inflasi: document.getElementById('inflasi_rate'),
+            bungaTabungan: document.getElementById('bunga_tabungan_rate'),
+            returnSaham: document.getElementById('exp_return_saham_rate'),
+            volSaham: document.getElementById('vol_saham'),
+            returnEmas: document.getElementById('exp_return_emas_rate'),
+            volEmas: document.getElementById('vol_emas'),
+        };
+        const valueSpans = {
+            tahun: document.getElementById('tahun-val'),
+            inflasi: document.getElementById('inflasi-val'),
+            bungaTabungan: document.getElementById('bunga-tabungan-val'),
+            returnSaham: document.getElementById('return-saham-val'),
+            volSaham: document.getElementById('vol-saham-val'),
+            returnEmas: document.getElementById('return-emas-val'),
+            volEmas: document.getElementById('vol-emas-val'),
+        };
+        const goalCalculator = {
+            targetInput: document.getElementById('target_harga'),
+            calculateBtn: document.getElementById('calculate-goal-btn'),
+            resultsContainer: document.getElementById('goal-results'),
+        };
+
+        // --- HELPER FUNCTIONS ---
+        const generateNormalRandom = (mean, stdDev) => {
+            let u1 = 0, u2 = 0;
+            while (u1 === 0) u1 = Math.random();
+            while (u2 === 0) u2 = Math.random();
+            const z0 = Math.sqrt(-2.0 * Math.log(u1)) * Math.cos(2.0 * Math.PI * u2);
+            return z0 * stdDev + mean;
+        };
+        const formatRupiah = (value) => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0, maximumFractionDigits: 0 }).format(value);
+        const formatWaktu = (totalBulan) => {
+            if (totalBulan === Infinity) return "Sangat Lama";
+            if (totalBulan <= 0) return "Sudah Tercapai";
+            const tahun = Math.floor(totalBulan / 12);
+            const bulan = Math.round(totalBulan % 12);
+            let result = '';
+            if (tahun > 0) result += `${tahun} tahun `;
+            if (bulan > 0) result += `${bulan} bulan`;
+            return result.trim() || "Kurang dari 1 bulan";
+        };
+
+        // --- SIMULATION & UI LOGIC ---
+        function runProjectionSimulation() {
+            // 1. Get all input values
+            const p = {
+                uangAwal: parseFloat(inputs.uangAwal.value) || 0,
+                uangTambahan: parseFloat(inputs.uangTambahan.value) || 0,
+                tahun: parseInt(inputs.tahun.value),
+                inflasi: parseFloat(inputs.inflasi.value) / 100,
+                bungaTabungan: parseFloat(inputs.bungaTabungan.value) / 100,
+                returnSaham: parseFloat(inputs.returnSaham.value) / 100,
+                volSaham: parseFloat(inputs.volSaham.value) / 100,
+                returnEmas: parseFloat(inputs.returnEmas.value) / 100,
+                volEmas: parseFloat(inputs.volEmas.value) / 100,
+            };
+            
+            // Update slider value displays
+            Object.keys(valueSpans).forEach(key => {
+                const inputElement = inputs[key];
+                if (inputElement) {
+                   valueSpans[key].textContent = key === 'tahun' ? inputElement.value : parseFloat(inputElement.value).toFixed(1);
+                }
+            });
+
+            // 2. Initialize arrays and run simulation
+            const yearsAxis = Array.from({ length: p.tahun + 1 }, (_, i) => i);
+            const nominal = { tabungan: [p.uangAwal], saham: [p.uangAwal], emas: [p.uangAwal] };
+            const tambahanTahunan = p.uangTambahan * 12;
+
+            for (let y = 1; y <= p.tahun; y++) {
+                nominal.tabungan.push((nominal.tabungan[y - 1] + tambahanTahunan) * (1 + p.bungaTabungan));
+                nominal.saham.push((nominal.saham[y - 1] + tambahanTahunan) * (1 + generateNormalRandom(p.returnSaham, p.volSaham)));
+                nominal.emas.push((nominal.emas[y - 1] + tambahanTahunan) * (1 + generateNormalRandom(p.returnEmas, p.volEmas)));
+            }
+
+            // 3. Calculate real values (adjust for inflation)
+            const riil = {};
+            for (const key in nominal) {
+                riil[key] = nominal[key].map((val, i) => val / Math.pow(1 + p.inflasi, i));
+            }
+
+            // 4. Update the main UI
+            updateProjectionUI(yearsAxis, riil);
+        }
+
+        function updateProjectionUI(years, data) {
+            const finalValues = {
+                Saham: data.saham[data.saham.length - 1],
+                Emas: data.emas[data.emas.length - 1],
+                Tabungan: data.tabungan[data.tabungan.length - 1],
+            };
+
+            // Update Metrics
+            const metricsContainer = document.getElementById('metrics');
+            const icons = { Saham: 'trending-up', Emas: 'gem', Tabungan: 'landmark' };
+            const colors = { Saham: '#16a34a', Emas: '#f59e0b', Tabungan: '#0ea5e9' };
+            const tailwindColors = { Saham: 'green', Emas: 'amber', Tabungan: 'sky' };
+
+            metricsContainer.innerHTML = '';
+            for (const key in finalValues) {
+                metricsContainer.innerHTML += `
+                <div class="bg-white p-4 rounded-xl shadow-md flex items-center">
+                    <div class="p-3 bg-${tailwindColors[key]}-100 rounded-lg mr-4">
+                        <i data-lucide="${icons[key]}" class="text-${tailwindColors[key]}-600"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm text-slate-500">${key}</p>
+                        <p class="text-xl font-bold text-slate-900">${formatRupiah(finalValues[key])}</p>
+                    </div>
+                </div>`;
+            }
+            lucide.createIcons();
+
+            // Update Charts
+            if (lineChartInstance) lineChartInstance.destroy();
+            // REMOVED: All code related to barChartInstance is gone
+
+            const lineChartOptions = {
+                responsive: true, maintainAspectRatio: false,
+                plugins: { legend: { position: 'top' }, tooltip: { callbacks: { label: (c) => `${c.dataset.label}: ${formatRupiah(c.raw)}` } } },
+                scales: { y: { ticks: { callback: (v) => formatRupiah(v) } } }
+            };
+            
+            const lineCtx = document.getElementById('lineChart').getContext('2d');
+            lineChartInstance = new Chart(lineCtx, {
+                type: 'line',
+                data: {
+                    labels: years,
+                    datasets: [
+                        { label: 'Saham', data: data.saham, borderColor: colors.Saham, backgroundColor: colors.Saham + '33', tension: 0.1 },
+                        { label: 'Emas', data: data.emas, borderColor: colors.Emas, backgroundColor: colors.Emas + '33', tension: 0.1 },
+                        { label: 'Tabungan', data: data.tabungan, borderColor: colors.Tabungan, backgroundColor: colors.Tabungan + '33', tension: 0.1 },
+                    ]
+                },
+                options: lineChartOptions
+            });
+        }
+
+        // --- GOAL CALCULATION LOGIC ---
+        function calculateTimeToGoal() {
+            const target = parseFloat(goalCalculator.targetInput.value) || 0;
+            const p = {
+                uangAwal: parseFloat(inputs.uangAwal.value) || 0,
+                uangTambahan: parseFloat(inputs.uangTambahan.value) || 0,
+                bungaTabungan: parseFloat(inputs.bungaTabungan.value) / 100,
+                returnSaham: parseFloat(inputs.returnSaham.value) / 100,
+                returnEmas: parseFloat(inputs.returnEmas.value) / 100,
+            };
+
+            const calculate = (rate) => {
+                if (p.uangAwal >= target) return 0;
+                let currentValue = p.uangAwal;
+                let months = 0;
+                const monthlyRate = Math.pow(1 + rate, 1/12) - 1;
+                const monthlyAddition = p.uangTambahan;
+
+                while (currentValue < target && months < 600) { // Max 50 years
+                    currentValue = currentValue * (1 + monthlyRate) + monthlyAddition;
+                    months++;
+                }
+                return months >= 600 ? Infinity : months;
+            };
+
+            const results = {
+                Saham: calculate(p.returnSaham),
+                Emas: calculate(p.returnEmas),
+                Tabungan: calculate(p.bungaTabungan),
+            };
+            displayGoalResults(results);
+        }
+
+        function displayGoalResults(results) {
+            const container = goalCalculator.resultsContainer;
+            container.innerHTML = '';
+            container.classList.remove('hidden');
+
+            const icons = { Saham: 'trending-up', Emas: 'gem', Tabungan: 'landmark' };
+            const tailwindColors = { Saham: 'green', Emas: 'amber', Tabungan: 'sky' };
+
+            const sortedResults = Object.entries(results).sort(([, a], [, b]) => a - b);
+            
+            sortedResults.forEach(([key, value]) => {
+                const card = `
+                <div class="bg-slate-50 border border-slate-200 rounded-lg p-6 text-center animate-fade-in">
+                    <div class="flex items-center justify-center mb-4">
+                        <div class="p-3 bg-${tailwindColors[key]}-100 rounded-full mr-3">
+                            <i data-lucide="${icons[key]}" class="text-${tailwindColors[key]}-600"></i>
+                        </div>
+                        <h4 class="text-lg font-semibold text-slate-800">${key}</h4>
+                    </div>
+                    <p class="text-3xl font-bold text-${tailwindColors[key]}-600">${formatWaktu(value)}</p>
+                    <p class="text-sm text-slate-500 mt-1">Estimasi Waktu</p>
+                </div>
+                `;
+                container.innerHTML += card;
+            });
+            lucide.createIcons();
+        }
+
+        // --- INITIALIZATION ---
+        document.addEventListener('DOMContentLoaded', () => {
+            Object.values(inputs).forEach(input => {
+                input.addEventListener('input', runProjectionSimulation);
+            });
+            goalCalculator.calculateBtn.addEventListener('click', calculateTimeToGoal);
+            
+            runProjectionSimulation();
+            lucide.createIcons();
+        });
+    </script>
+
+    <div id="testimonials" class="parallax section db parallax-off" style="background-image:url('images/parallax_04.jpeg');">
+        <div class="container">
+            <div class="section-title text-center">
+                <h3>Team OPSI MA Assalafiyyah 2025</h3>
+                <p>Website ini bertujuan untuk mengedukasi Anda mengenai berbagai bahaya yang mungkin terjadi akibat pinjaman online, seperti bunga yang sangat tinggi, penyalahgunaan data pribadi, serta dampak buruk terhadap keuangan jangka panjang. Kami juga akan memberikan informasi dan tips untuk menghindari pinjol ilegal dan cara mengelola keuangan dengan bijak. </p>
+            </div><!-- end title -->
+
+            <div class="row">
+                <div class="col-md-12 col-sm-12">
+                    <div class="testi-carousel owl-carousel owl-theme">
+                        <div class="testimonial clearfix">
+							<div class="testi-meta">
+                                <img src="images/pay 01.png" alt="" class="img-fluid">
+                                <h4>Syifaya Naura</h4>
+                            </div>
+                            <div class="desc">
+                                <h3><i class="fa fa-quote-left"></i>Pembuat Website</h3>
+                                <p class="lead">Semoga website kami dapat membantu menambah wawasan anak muda dalam literasi keuangan dan pinjaman online.</p>
+                            </div>
+                            <!-- end testi-meta -->
+                        </div>
+                        <!-- end testimonial -->
+
+                        <div class="testimonial clearfix">
+							<div class="testi-meta">
+                                <img src="images/nun 02.png" alt="" class="img-fluid">
+                                <h4>Hanun Nayla </h4>
+                            </div>
+                            <div class="desc">
+                                <h3><i class="fa fa-quote-left"></i>Penulisan Proposal</h3>
+                                <p class="lead">Semoga edukasi kami dapat membantu masalah pinjaman online dan menambah wawasan literasi keuangan terhadap anak muda.</p>
+                            </div>
+                            <!-- end testi-meta -->
+                        </div>
+                        <!-- end testimonial -->
+
+                        <div class="testimonial clearfix">
+							<div class="testi-meta">
+                                <img src="images/testi_03.png" alt="" class="img-fluid ">
+                                <h4>Setiawan Eko Nugroho, S.Kom </h4>
+                            </div>
+                            <div class="desc">
+                                <h3><i class="fa fa-quote-left"></i>Pembimbing tim</h3>
+                                <p class="lead">Semoga website yang dibuat anak anak kami dapat membantu menambah literasi keuangan dan mengatasi masalah pinjaman online pada anak muda. </p>
+                            </div>
+                            
+                        </div><!-- end testimonial -->
+                    </div><!-- end carousel -->
+                </div><!-- end col -->
+            </div><!-- end row -->
+        </div><!-- end container -->
+    </div><!-- end section -->
+
+    <div class="parallax section dbcolor">
+        <div class="container">
+            <div class="row logos">
+                <div class="col-md-2 col-sm-2 col-xs-6 wow fadeInUp">
+                    <a href="#"><img src="images/logo_01.png" alt="" class="img-repsonsive"></a>
+                </div>
+                <div class="col-md-2 col-sm-2 col-xs-6 wow fadeInUp">
+                    <a href="#"><img src="images/logo_02.png" alt="" class="img-repsonsive"></a>
+                </div>
+                <div class="col-md-2 col-sm-2 col-xs-6 wow fadeInUp">
+                    <a href="#"><img src="images/logo_03.png" alt="" class="img-repsonsive"></a>
+                </div>
+                <div class="col-md-2 col-sm-2 col-xs-6 wow fadeInUp">
+                    <a href="#"><img src="images/logo_04.png" alt="" class="img-repsonsive"></a>
+                </div>
+                <div class="col-md-2 col-sm-2 col-xs-6 wow fadeInUp">
+                    <a href="#"><img src="images/logo_05.png" alt="" class="img-repsonsive"></a>
+                </div>
+                <div class="col-md-2 col-sm-2 col-xs-6 wow fadeInUp">
+                    <a href="#"><img src="images/logo_06.png" alt="" class="img-repsonsive"></a>
+                </div>
+            </div><!-- end row -->
+        </div><!-- end container -->
+    </div><!-- end section -->
+
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 col-md-4 col-xs-12">
+                    <div class="widget clearfix">
+                        <div class="widget-title">
+                            <h3>About US</h3>
+                        </div>
+                        <p> Website edukasi pinjaman online adalah platform yang memberikan informasi lengkap dan terpercaya tentang cara, risiko, dan tips mengelola pinjaman online. Tujuannya untuk meningkatkan kesadaran dan literasi keuangan masyarakat agar dapat membuat keputusan yang bijak dan bertanggung jawab saat mengakses layanan pinjaman digital.</p>   
+						<div class="footer-right">
+							<ul class="footer-links-soi">
+								<li><a href="#"><i class="fa fa-facebook"></i></a></li>
+								<li><a href="#"><i class="fa fa-github"></i></a></li>
+								<li><a href="#"><i class="fa fa-twitter"></i></a></li>
+								<li><a href="#"><i class="fa fa-dribbble"></i></a></li>
+								<li><a href="#"><i class="fa fa-pinterest"></i></a></li>
+							</ul><!-- end links -->
+						</div>						
+                    </div><!-- end clearfix -->
+                </div><!-- end col -->
+
+				<div class="col-lg-4 col-md-4 col-xs-12">
+                    <div class="widget clearfix">
+                        <div class="widget-title">
+                            <h3>Information Link</h3>
+                        </div>
+                        <ul class="footer-links">
+                            <li><a href="index.html">Home</a></li>
+							<li><a href="about.html">About</a></li>
+							<li><a href="contact.php">Contact</a></li>
+                        </ul><!-- end links -->
+                    </div><!-- end clearfix -->
+                </div><!-- end col -->
+				
+                <div class="col-lg-4 col-md-4 col-xs-12">
+                    <div class="widget clearfix">
+                        <div class="widget-title">
+                            <h3>Contact Details</h3>
+                        </div>
+
+                        <ul class="footer-links">
+                            <li><a href="mailto:#">maassalafiyyah@gmail.com</a></li>
+                            <li><a href="#">maam.sch.id</a></li>
+                            <li>Jl. Kyai Masduqi Mlangi, Nogotirto, Gamping, Sleman, D.I Yogyakarta 55292</li>
+                            <li>0895379261248</li>
+                        </ul><!-- end links -->
+                    </div><!-- end clearfix -->
+                </div><!-- end col -->
+				
+            </div><!-- end row -->
+        </div><!-- end container -->
+    </footer><!-- end footer -->
+
+    <div class="copyrights">
+        <div class="container">
+            <div class="footer-distributed">
+                <div class="footer-center">                   
+                    <p class="footer-company-name">All Rights Reserved. &copy; 2025 <a href="#">SmartEDU</a> Design By : <a href="https://html.design/">Santri Assalafiyyah</a></p>
+                </div>
+            </div>
+        </div><!-- end container -->
+    </div><!-- end copyrights -->
+
+    <a href="#" id="scroll-to-top" class="dmtop global-radius"><i class="fa fa-angle-up"></i></a>
+
+    <!-- ALL JS FILES -->
+    <script src="js/all.js"></script>
+    <!-- ALL PLUGINS -->
+    <script src="js/custom.js"></script>
+	<script src="js/timeline.min.js"></script>
+	<script>
+		timeline(document.querySelectorAll('.timeline'), {
+			forceVerticalMode: 700,
+			mode: 'horizontal',
+			verticalStartPosition: 'left',
+			visibleItems: 4
+		});
+	</script>
+</body>
+</html>
